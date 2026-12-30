@@ -30,8 +30,18 @@ fn part1(input: &str) -> i32 {
         .sum()
 }
 
-fn part2(_input: &str) -> i32 {
-    todo!()
+fn part2(input: &str) -> i32 {
+    input
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        .map(parse_dimensions)
+        .map(|[a, b, c]| {
+            let perimeter = 2 * a + 2 * b;
+            let bow_length = a * b * c;
+
+            perimeter + bow_length
+        })
+    .sum()
 }
 
 fn main() {
@@ -69,5 +79,14 @@ mod tests {
     }
 
     #[test]
-    fn test_part2() {}
+    fn test_part2() {
+        let cases = [
+            ("2x3x4", 34),
+            ("1x1x10", 14),
+        ];
+
+        for (input, expected) in cases {
+            assert_eq!(part2(input), expected, "input: {input:?}");
+        }
+    }
 }
